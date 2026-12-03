@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { buscarProdutos } from '../services/produtosService'
+import { buscarProdutos, excluirProduto } from '../services/produtosService'
 import Carregando from '../components/Carregando'
 import MensagemErro from '../components/MensagemErro'
 import ProdutoCard from '../components/ProdutoCard'
@@ -10,6 +10,7 @@ function Home() {
   const [carregando, setCarregando] = useState(true)
   const [erro, setErro] = useState(null)
   const [tentativa, setTentativa] = useState(0)
+  const [erroExclusao, setErroExclusao] = useState(null)
 
   useEffect(() => {
     // evita atualizar o estado se o usuário sair da página antes da resposta
@@ -41,6 +42,26 @@ function Home() {
     }
   }, [tentativa])
 
+  async function excluir(produto) {
+    const confirmou = window.confirm(
+      `Deseja realmente excluir o produto "${produto.nome}"?`
+    )
+    if (!confirmou) {
+      return
+    }
+
+    setErroExclusao(null)
+    try {
+      await excluirProduto(produto.id)
+      // só remove da tela depois que a API confirmou a exclusão
+      setProdutos(
+        produtos.filter((item) => String(item.id) !== String(produto.id))
+      )
+    } catch (e) {
+      setErroExclusao(e.message)
+    }
+  }
+
   if (carregando) {
     return <Carregando />
   }
@@ -71,9 +92,10 @@ function Home() {
   return (
     <section>
       <h1 className="mb-4 text-2xl font-bold">Produtos</h1>
+      {erroExclusao && <MensagemErro mensagem={erroExclusao} />}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {produtos.map((produto) => (
-          <ProdutoCard key={produto.id} produto={produto} />
+          <ProdutoCard key={produto.id} produto={produto} onExcluir={excluir} />
         ))}
       </div>
     </section>
