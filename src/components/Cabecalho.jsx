@@ -1,4 +1,5 @@
 import { Link, NavLink } from 'react-router-dom'
+import { useCarrinho } from '../hooks/useCarrinho'
 
 // classes do link: destaca a página atual
 function classesLink({ isActive }) {
@@ -11,8 +12,8 @@ function classesLink({ isActive }) {
 }
 
 function Cabecalho() {
-  // provisório: o contador real vem do carrinho na Fase 5
-  const quantidadeTotal = 0
+  // soma das quantidades de todos os itens do carrinho
+  const { quantidadeTotal } = useCarrinho()
 
   return (
     <header className="border-b border-gray-200 bg-white">
