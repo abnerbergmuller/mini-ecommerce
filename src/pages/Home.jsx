@@ -4,6 +4,7 @@ import { buscarProdutos, excluirProduto } from '../services/produtosService'
 import Carregando from '../components/Carregando'
 import MensagemErro from '../components/MensagemErro'
 import ProdutoCard from '../components/ProdutoCard'
+import { useCarrinho } from '../hooks/useCarrinho'
 
 function Home() {
   const [produtos, setProdutos] = useState([])
@@ -11,6 +12,7 @@ function Home() {
   const [erro, setErro] = useState(null)
   const [tentativa, setTentativa] = useState(0)
   const [erroExclusao, setErroExclusao] = useState(null)
+  const { removerDoCarrinho } = useCarrinho()
 
   useEffect(() => {
     // evita atualizar o estado se o usuário sair da página antes da resposta
@@ -57,6 +59,7 @@ function Home() {
       setProdutos(
         produtos.filter((item) => String(item.id) !== String(produto.id))
       )
+      removerDoCarrinho(produto.id)
     } catch (e) {
       setErroExclusao(e.message)
     }
