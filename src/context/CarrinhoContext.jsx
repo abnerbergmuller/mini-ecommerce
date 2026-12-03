@@ -1,10 +1,89 @@
-import { createContext, useState } from 'react'
+import { createContext, useState, useEffect } from 'react'
+import { buscarProdutos } from '../services/produtosService'
 
 export const CarrinhoContext = createContext()
+
+// lê o carrinho salvo no navegador: [{ id, quantidade }]
+function lerCarrinhoSalvo() {
+  try {
+    const salvo = JSON.parse(localStorage.getItem('carrinho'))
+    if (Array.isArray(salvo)) {
+      return salvo
+    }
+  } catch {
+    // conteúdo inválido no localStorage: ignora
+  }
+  return []
+}
 
 export function CarrinhoProvider({ children }) {
   // cada item: { id, nome, preco, imagem, estoque, quantidade }
   const [itens, setItens] = useState([])
+  // só salva no localStorage depois de revalidar o carrinho salvo
+  const [carrinhoCarregado, setCarrinhoCarregado] = useState(false)
+
+  // ao iniciar: reconstrói o carrinho salvo com os dados atuais da API
+  useEffect(() => {
+    let ativo = true
+
+    async function revalidarCarrinho() {
+      const salvo = lerCarrinhoSalvo()
+      if (salvo.length === 0) {
+        setCarrinhoCarregado(true)
+        return
+      }
+
+      try {
+        const produtos = await buscarProdutos()
+        const itensValidos = []
+
+        for (const itemSalvo of salvo) {
+          const produto = produtos.find(
+            (p) => String(p.id) === String(itemSalvo.id)
+          )
+          // descarta produto excluído ou esgotado
+          if (!produto || produto.estoque <= 0) {
+            continue
+          }
+          itensValidos.push({
+            id: produto.id,
+            nome: produto.nome,
+            preco: produto.preco,
+            imagem: produto.imagem,
+            estoque: produto.estoque,
+            // limita a quantidade ao estoque atual
+            quantidade: Math.min(itemSalvo.quantidade, produto.estoque),
+          })
+        }
+
+        if (ativo) {
+          setItens(itensValidos)
+          setCarrinhoCarregado(true)
+        }
+      } catch {
+        // API fora do ar: não marca como carregado,
+        // assim o carrinho salvo não é apagado
+      }
+    }
+
+    revalidarCarrinho()
+
+    return () => {
+      ativo = false
+    }
+  }, [])
+
+  // salva apenas id e quantidade sempre que o carrinho muda
+  useEffect(() => {
+    if (!carrinhoCarregado) {
+      return
+    }
+    const paraSalvar = itens.map((item) => ({
+      id: item.id,
+      quantidade: item.quantidade,
+    }))
+    localStorage.setItem('carrinho', JSON.stringify(paraSalvar))
+  }, [itens, carrinhoCarregado])
 
   function mesmoId(a, b) {
     // o id da API é número e o do useParams é texto
