@@ -1,11 +1,27 @@
-import { useState } from 'react'
+import { useState, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { cadastrarProduto } from '../services/produtosService'
 import MensagemErro from '../components/MensagemErro'
 
 const classesLabel = 'mb-1 block font-medium'
-const classesCampo =
-  'w-full rounded border border-gray-300 bg-white px-3 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500'
+
+// campo com erro recebe borda vermelha
+function classesCampo(temErro) {
+  const base =
+    'w-full rounded border bg-white px-3 py-2 focus-visible:outline-none focus-visible:ring-2'
+  if (temErro) {
+    return base + ' border-red-600 focus-visible:ring-red-500'
+  }
+  return base + ' border-gray-300 focus-visible:ring-blue-500'
+}
+
+function TextoErro({ id, mensagem }) {
+  return (
+    <p id={id} role="alert" className="mt-1 text-sm text-red-700">
+      {mensagem}
+    </p>
+  )
+}
 
 function CadastroProduto() {
   const navigate = useNavigate()
@@ -17,16 +33,83 @@ function CadastroProduto() {
     estoque: '',
     categoria: '',
   })
+  const [erros, setErros] = useState({})
   const [salvando, setSalvando] = useState(false)
   const [erroEnvio, setErroEnvio] = useState(null)
+
+  // um ref por campo validado, para mover o foco
+  const nomeRef = useRef(null)
+  const descricaoRef = useRef(null)
+  const precoRef = useRef(null)
+  const imagemRef = useRef(null)
+  const estoqueRef = useRef(null)
 
   function alterarCampo(evento) {
     const { name, value } = evento.target
     setProduto({ ...produto, [name]: value })
   }
 
+  function validar() {
+    const novosErros = {}
+
+    const nome = produto.nome.trim()
+    if (nome === '') {
+      novosErros.nome = 'Informe o nome do produto.'
+    } else if (nome.length < 3) {
+      novosErros.nome = 'O nome deve ter pelo menos 3 caracteres.'
+    }
+
+    if (produto.descricao.trim() === '') {
+      novosErros.descricao = 'Informe a descrição do produto.'
+    }
+
+    const preco = Number(produto.preco)
+    if (produto.preco === '' || Number.isNaN(preco) || preco <= 0) {
+      novosErros.preco = 'Informe um preço válido e maior que zero.'
+    }
+
+    const imagem = produto.imagem.trim()
+    if (imagem === '') {
+      novosErros.imagem = 'Informe a URL da imagem.'
+    } else if (!imagem.startsWith('http://') && !imagem.startsWith('https://')) {
+      novosErros.imagem = 'A URL deve começar com http:// ou https://.'
+    }
+
+    const estoque = Number(produto.estoque)
+    if (produto.estoque === '') {
+      novosErros.estoque = 'Informe o estoque.'
+    } else if (!Number.isInteger(estoque) || estoque < 0) {
+      novosErros.estoque =
+        'O estoque deve ser um número inteiro maior ou igual a zero.'
+    }
+
+    return novosErros
+  }
+
+  // coloca o foco no primeiro campo inválido, na ordem do formulário
+  function focarPrimeiroErro(novosErros) {
+    if (novosErros.nome) {
+      nomeRef.current.focus()
+    } else if (novosErros.descricao) {
+      descricaoRef.current.focus()
+    } else if (novosErros.preco) {
+      precoRef.current.focus()
+    } else if (novosErros.imagem) {
+      imagemRef.current.focus()
+    } else if (novosErros.estoque) {
+      estoqueRef.current.focus()
+    }
+  }
+
   async function enviar(evento) {
     evento.preventDefault()
+
+    const novosErros = validar()
+    setErros(novosErros)
+    if (Object.keys(novosErros).length > 0) {
+      focarPrimeiroErro(novosErros)
+      return
+    }
 
     setSalvando(true)
     setErroEnvio(null)
@@ -65,10 +148,14 @@ function CadastroProduto() {
             id="nome"
             name="nome"
             type="text"
+            ref={nomeRef}
             value={produto.nome}
             onChange={alterarCampo}
-            className={classesCampo}
+            aria-invalid={erros.nome ? 'true' : undefined}
+            aria-describedby={erros.nome ? 'erro-nome' : undefined}
+            className={classesCampo(erros.nome)}
           />
+          {erros.nome && <TextoErro id="erro-nome" mensagem={erros.nome} />}
         </div>
 
         <div>
@@ -79,10 +166,16 @@ function CadastroProduto() {
             id="descricao"
             name="descricao"
             rows="3"
+            ref={descricaoRef}
             value={produto.descricao}
             onChange={alterarCampo}
-            className={classesCampo}
+            aria-invalid={erros.descricao ? 'true' : undefined}
+            aria-describedby={erros.descricao ? 'erro-descricao' : undefined}
+            className={classesCampo(erros.descricao)}
           />
+          {erros.descricao && (
+            <TextoErro id="erro-descricao" mensagem={erros.descricao} />
+          )}
         </div>
 
         <div>
@@ -94,10 +187,14 @@ function CadastroProduto() {
             name="preco"
             type="number"
             step="0.01"
+            ref={precoRef}
             value={produto.preco}
             onChange={alterarCampo}
-            className={classesCampo}
+            aria-invalid={erros.preco ? 'true' : undefined}
+            aria-describedby={erros.preco ? 'erro-preco' : undefined}
+            className={classesCampo(erros.preco)}
           />
+          {erros.preco && <TextoErro id="erro-preco" mensagem={erros.preco} />}
         </div>
 
         <div>
@@ -108,10 +205,16 @@ function CadastroProduto() {
             id="imagem"
             name="imagem"
             type="text"
+            ref={imagemRef}
             value={produto.imagem}
             onChange={alterarCampo}
-            className={classesCampo}
+            aria-invalid={erros.imagem ? 'true' : undefined}
+            aria-describedby={erros.imagem ? 'erro-imagem' : undefined}
+            className={classesCampo(erros.imagem)}
           />
+          {erros.imagem && (
+            <TextoErro id="erro-imagem" mensagem={erros.imagem} />
+          )}
         </div>
 
         <div>
@@ -123,10 +226,16 @@ function CadastroProduto() {
             name="estoque"
             type="number"
             step="1"
+            ref={estoqueRef}
             value={produto.estoque}
             onChange={alterarCampo}
-            className={classesCampo}
+            aria-invalid={erros.estoque ? 'true' : undefined}
+            aria-describedby={erros.estoque ? 'erro-estoque' : undefined}
+            className={classesCampo(erros.estoque)}
           />
+          {erros.estoque && (
+            <TextoErro id="erro-estoque" mensagem={erros.estoque} />
+          )}
         </div>
 
         <div>
@@ -139,7 +248,7 @@ function CadastroProduto() {
             type="text"
             value={produto.categoria}
             onChange={alterarCampo}
-            className={classesCampo}
+            className={classesCampo(false)}
           />
         </div>
 
