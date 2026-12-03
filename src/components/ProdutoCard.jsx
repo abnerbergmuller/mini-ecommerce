@@ -23,7 +23,7 @@ function ProdutoCard({ produto, onExcluir }) {
       </div>
 
       <div className="flex flex-1 flex-col gap-2 p-4">
-        <h2 className="text-lg font-semibold">{produto.nome}</h2>
+        <h2 className="break-words text-lg font-semibold">{produto.nome}</h2>
         <p className="text-xl font-bold text-blue-700">
           {formatarPreco(produto.preco)}
         </p>
@@ -31,6 +31,7 @@ function ProdutoCard({ produto, onExcluir }) {
         <div className="mt-auto flex flex-wrap gap-2 pt-2">
           <Link
             to={`/produto/${produto.id}`}
+            aria-label={`Ver detalhes de ${produto.nome}`}
             className="rounded bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
           >
             Ver detalhes
@@ -39,6 +40,7 @@ function ProdutoCard({ produto, onExcluir }) {
             <button
               type="button"
               onClick={() => onExcluir(produto)}
+              aria-label={`Excluir ${produto.nome}`}
               className="rounded border border-red-600 px-4 py-2 text-sm font-medium text-red-700 hover:bg-red-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2"
             >
               Excluir

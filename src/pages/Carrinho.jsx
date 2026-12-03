@@ -50,8 +50,8 @@ function Carrinho() {
                 className="h-20 w-20 rounded object-cover"
               />
 
-              <div className="flex-1">
-                <h2 className="font-semibold">{item.nome}</h2>
+              <div className="min-w-0 flex-1">
+                <h2 className="break-words font-semibold">{item.nome}</h2>
                 <p className="text-sm text-gray-700">
                   Preço unitário: {formatarPreco(item.preco)}
                 </p>
@@ -79,6 +79,7 @@ function Carrinho() {
                   -
                 </button>
                 <span className="w-8 text-center font-semibold">
+                  <span className="sr-only">Quantidade: </span>
                   {item.quantidade}
                 </span>
                 <button
@@ -93,6 +94,7 @@ function Carrinho() {
                 <button
                   type="button"
                   onClick={() => removerDoCarrinho(item.id)}
+                  aria-label={`Remover ${item.nome} do carrinho`}
                   className="rounded border border-red-600 px-3 py-2 text-sm font-medium text-red-700 hover:bg-red-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
                 >
                   Remover

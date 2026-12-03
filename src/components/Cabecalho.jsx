@@ -24,7 +24,7 @@ function Cabecalho() {
         >
           Mini E-commerce
         </Link>
-        <nav className="flex flex-wrap items-center gap-1">
+        <nav aria-label="Menu principal" className="flex flex-wrap items-center gap-1">
           <NavLink to="/" end className={classesLink}>
             Home
           </NavLink>

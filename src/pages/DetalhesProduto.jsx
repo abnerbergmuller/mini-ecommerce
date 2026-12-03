@@ -92,9 +92,9 @@ function DetalhesProduto() {
         className="aspect-[4/3] w-full rounded object-cover"
       />
 
-      <div className="flex flex-col gap-3">
-        <h1 className="text-2xl font-bold">{produto.nome}</h1>
-        <p className="text-gray-700">{produto.descricao}</p>
+      <div className="flex min-w-0 flex-col gap-3">
+        <h1 className="break-words text-2xl font-bold">{produto.nome}</h1>
+        <p className="break-words text-gray-700">{produto.descricao}</p>
         <p className="text-2xl font-bold text-blue-700">
           {formatarPreco(produto.preco)}
         </p>
