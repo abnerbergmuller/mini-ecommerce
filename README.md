@@ -1,6 +1,6 @@
 # Mini E-commerce
 
-Aplicações Frontend - ULBRA Torres - Aluno(a): Abner Bergmüller
+Aplicações Frontend - ADS - ULBRA Torres - Aluno(a): Abner Bergmüller
 
 ## Descrição do projeto
 
@@ -179,17 +179,13 @@ Validação do formulário: o formulário usa `noValidate` e a validação é fe
 
 ### Funcionalidades opcionais
 
-![Busca e filtro na Home](docs/capturas/11-busca-filtro.png)
-*Figura 11 - Busca por nome, filtro por categoria e ordenação por preço sem nova requisição.*
+*1 - Busca por nome, filtro por categoria e ordenação por preço sem nova requisição.*
 
-![Página de favoritos](docs/capturas/12-favoritos.png)
-*Figura 12 - Página de favoritos mostrando apenas os produtos marcados.*
+*2 - Página de favoritos mostrando apenas os produtos marcados.*
 
-![Pedido confirmado](docs/capturas/13-pedido-confirmado.png)
-*Figura 13 - Pedido confirmado após a finalização da compra, com itens e total.*
+*3 - Pedido confirmado após a finalização da compra, com itens e total.*
 
-![Tema escuro](docs/capturas/14-tema-escuro.png)
-*Figura 14 - Aplicação no tema escuro, com a escolha salva no localStorage.*
+*4 - Aplicação no tema escuro, com a escolha salva no localStorage.*
 
 ## Decisões técnicas e dificuldades
 
