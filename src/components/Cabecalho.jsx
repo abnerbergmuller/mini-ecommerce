@@ -1,0 +1,45 @@
+import { Link, NavLink } from 'react-router-dom'
+
+// classes do link: destaca a página atual
+function classesLink({ isActive }) {
+  const base =
+    'rounded px-3 py-2 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500'
+  if (isActive) {
+    return base + ' bg-blue-600 text-white'
+  }
+  return base + ' text-gray-700 hover:bg-gray-100'
+}
+
+function Cabecalho() {
+  // provisório: o contador real vem do carrinho na Fase 5
+  const quantidadeTotal = 0
+
+  return (
+    <header className="border-b border-gray-200 bg-white">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
+        <Link
+          to="/"
+          className="rounded text-xl font-bold text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+        >
+          Mini E-commerce
+        </Link>
+        <nav className="flex flex-wrap items-center gap-1">
+          <NavLink to="/" end className={classesLink}>
+            Home
+          </NavLink>
+          <NavLink to="/favoritos" className={classesLink}>
+            Favoritos
+          </NavLink>
+          <NavLink to="/cadastro" className={classesLink}>
+            Novo produto
+          </NavLink>
+          <NavLink to="/carrinho" className={classesLink}>
+            Carrinho ({quantidadeTotal})
+          </NavLink>
+        </nav>
+      </div>
+    </header>
+  )
+}
+
+export default Cabecalho
