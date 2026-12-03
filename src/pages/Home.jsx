@@ -87,10 +87,10 @@ function Home() {
   if (produtos.length === 0) {
     return (
       <section className="py-10 text-center">
-        <p className="text-gray-700">Nenhum produto cadastrado.</p>
+        <p className="text-gray-700 dark:text-gray-300">Nenhum produto cadastrado.</p>
         <Link
           to="/cadastro"
-          className="mt-3 inline-block rounded text-blue-700 underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+          className="mt-3 inline-block rounded text-blue-700 dark:text-blue-400 underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
         >
           Novo produto
         </Link>
@@ -125,13 +125,13 @@ function Home() {
 
   const classesLabel = 'mb-1 block text-sm font-medium'
   const classesControle =
-    'w-full rounded border border-gray-300 bg-white px-3 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500'
+    'w-full rounded border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 px-3 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500'
 
   return (
     <section>
       <h1 className="mb-4 text-2xl font-bold">Produtos</h1>
 
-      <div className="mb-6 grid grid-cols-1 gap-4 rounded-lg border border-gray-200 bg-white p-4 shadow-sm sm:grid-cols-3">
+      <div className="mb-6 grid grid-cols-1 gap-4 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4 shadow-sm sm:grid-cols-3">
         <div>
           <label htmlFor="busca" className={classesLabel}>
             Buscar por nome
@@ -182,7 +182,7 @@ function Home() {
       {erroExclusao && <MensagemErro mensagem={erroExclusao} />}
 
       {produtosFiltrados.length === 0 ? (
-        <p className="py-10 text-center text-gray-700">
+        <p className="py-10 text-center text-gray-700 dark:text-gray-300">
           Nenhum produto encontrado com os filtros selecionados.
         </p>
       ) : (

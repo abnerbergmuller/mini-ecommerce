@@ -8,7 +8,7 @@ import { trocarImagem } from '../utils/trocarImagem'
 import MensagemErro from '../components/MensagemErro'
 
 const classesBotaoQuantidade =
-  'h-9 w-9 rounded border border-gray-300 text-lg font-bold hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 disabled:cursor-not-allowed disabled:opacity-40'
+  'h-9 w-9 rounded border border-gray-300 dark:border-gray-600 text-lg font-bold hover:bg-gray-100 dark:hover:bg-gray-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 disabled:cursor-not-allowed disabled:opacity-40'
 
 function Carrinho() {
   const {
@@ -76,10 +76,10 @@ function Carrinho() {
   if (itens.length === 0) {
     return (
       <section className="py-10 text-center">
-        <p className="text-gray-700">Seu carrinho está vazio.</p>
+        <p className="text-gray-700 dark:text-gray-300">Seu carrinho está vazio.</p>
         <Link
           to="/"
-          className="mt-3 inline-block rounded text-blue-700 underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+          className="mt-3 inline-block rounded text-blue-700 dark:text-blue-400 underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
         >
           Voltar para a Home
         </Link>
@@ -98,7 +98,7 @@ function Carrinho() {
           return (
             <li
               key={item.id}
-              className="flex flex-col gap-3 rounded-lg border border-gray-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center"
+              className="flex flex-col gap-3 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4 shadow-sm sm:flex-row sm:items-center"
             >
               <img
                 src={item.imagem}
@@ -109,17 +109,17 @@ function Carrinho() {
 
               <div className="min-w-0 flex-1">
                 <h2 className="break-words font-semibold">{item.nome}</h2>
-                <p className="text-sm text-gray-700">
+                <p className="text-sm text-gray-700 dark:text-gray-300">
                   Preço unitário: {formatarPreco(item.preco)}
                 </p>
-                <p className="text-sm text-gray-700">
+                <p className="text-sm text-gray-700 dark:text-gray-300">
                   Estoque máximo: {item.estoque}
                 </p>
                 <p className="font-medium">
                   Subtotal: {formatarPreco(item.preco * item.quantidade)}
                 </p>
                 {estoqueMaximo && (
-                  <p role="alert" className="text-sm font-semibold text-red-700">
+                  <p role="alert" className="text-sm font-semibold text-red-700 dark:text-red-400">
                     Estoque máximo atingido
                   </p>
                 )}
@@ -152,7 +152,7 @@ function Carrinho() {
                   type="button"
                   onClick={() => removerDoCarrinho(item.id)}
                   aria-label={`Remover ${item.nome} do carrinho`}
-                  className="rounded border border-red-600 px-3 py-2 text-sm font-medium text-red-700 hover:bg-red-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+                  className="rounded border border-red-600 px-3 py-2 text-sm font-medium text-red-700 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
                 >
                   Remover
                 </button>
@@ -164,13 +164,13 @@ function Carrinho() {
 
       {erroCompra && <MensagemErro mensagem={erroCompra} />}
 
-      <div className="mt-6 flex flex-col gap-4 rounded-lg border border-gray-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+      <div className="mt-6 flex flex-col gap-4 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
         <p className="text-xl font-bold">Total: {formatarPreco(valorTotal)}</p>
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
             onClick={limparCarrinho}
-            className="rounded border border-gray-400 px-4 py-2 font-medium hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+            className="rounded border border-gray-400 dark:border-gray-500 px-4 py-2 font-medium hover:bg-gray-100 dark:hover:bg-gray-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
           >
             Limpar carrinho
           </button>
@@ -178,7 +178,7 @@ function Carrinho() {
             type="button"
             onClick={finalizarCompra}
             disabled={finalizando}
-            className="rounded bg-green-600 px-4 py-2 font-medium text-white hover:bg-green-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-gray-400"
+            className="rounded bg-green-600 px-4 py-2 font-medium text-white hover:bg-green-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-800 disabled:cursor-not-allowed disabled:bg-gray-400"
           >
             {finalizando ? 'Finalizando...' : 'Finalizar compra'}
           </button>

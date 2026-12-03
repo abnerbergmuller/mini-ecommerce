@@ -8,7 +8,7 @@ function ProdutoCard({ produto, onExcluir }) {
   const esgotado = produto.estoque === 0
 
   return (
-    <article className="flex flex-col overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
+    <article className="flex flex-col overflow-hidden rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-sm">
       <div className="relative">
         <img
           src={produto.imagem}
@@ -30,7 +30,7 @@ function ProdutoCard({ produto, onExcluir }) {
           </h2>
           <BotaoFavorito produtoId={produto.id} />
         </div>
-        <p className="text-xl font-bold text-blue-700">
+        <p className="text-xl font-bold text-blue-700 dark:text-blue-400">
           {formatarPreco(produto.preco)}
         </p>
 
@@ -38,7 +38,7 @@ function ProdutoCard({ produto, onExcluir }) {
           <Link
             to={`/produto/${produto.id}`}
             aria-label={`Ver detalhes de ${produto.nome}`}
-            className="rounded bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+            className="rounded bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-800"
           >
             Ver detalhes
           </Link>
@@ -47,7 +47,7 @@ function ProdutoCard({ produto, onExcluir }) {
               type="button"
               onClick={() => onExcluir(produto)}
               aria-label={`Excluir ${produto.nome}`}
-              className="rounded border border-red-600 px-4 py-2 text-sm font-medium text-red-700 hover:bg-red-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2"
+              className="rounded border border-red-600 px-4 py-2 text-sm font-medium text-red-700 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-800"
             >
               Excluir
             </button>

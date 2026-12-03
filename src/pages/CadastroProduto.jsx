@@ -8,16 +8,16 @@ const classesLabel = 'mb-1 block font-medium'
 // campo com erro recebe borda vermelha
 function classesCampo(temErro) {
   const base =
-    'w-full rounded border bg-white px-3 py-2 focus-visible:outline-none focus-visible:ring-2'
+    'w-full rounded border bg-white dark:bg-gray-900 px-3 py-2 focus-visible:outline-none focus-visible:ring-2'
   if (temErro) {
     return base + ' border-red-600 focus-visible:ring-red-500'
   }
-  return base + ' border-gray-300 focus-visible:ring-blue-500'
+  return base + ' border-gray-300 dark:border-gray-600 focus-visible:ring-blue-500'
 }
 
 function TextoErro({ id, mensagem }) {
   return (
-    <p id={id} role="alert" className="mt-1 text-sm text-red-700">
+    <p id={id} role="alert" className="mt-1 text-sm text-red-700 dark:text-red-400">
       {mensagem}
     </p>
   )
@@ -138,7 +138,7 @@ function CadastroProduto() {
       <form
         onSubmit={enviar}
         noValidate
-        className="flex flex-col gap-4 rounded-lg border border-gray-200 bg-white p-4 shadow-sm sm:p-6"
+        className="flex flex-col gap-4 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4 shadow-sm sm:p-6"
       >
         <div>
           <label htmlFor="nome" className={classesLabel}>
@@ -258,7 +258,7 @@ function CadastroProduto() {
           <button
             type="submit"
             disabled={salvando}
-            className="rounded bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-gray-400"
+            className="rounded bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-800 disabled:cursor-not-allowed disabled:bg-gray-400"
           >
             {salvando ? 'Salvando...' : 'Cadastrar produto'}
           </button>

@@ -64,10 +64,10 @@ function DetalhesProduto() {
   if (!produto) {
     return (
       <section className="py-10 text-center">
-        <p className="text-gray-700">Produto não encontrado.</p>
+        <p className="text-gray-700 dark:text-gray-300">Produto não encontrado.</p>
         <Link
           to="/"
-          className="mt-3 inline-block rounded text-blue-700 underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+          className="mt-3 inline-block rounded text-blue-700 dark:text-blue-400 underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
         >
           Voltar para a Home
         </Link>
@@ -85,7 +85,7 @@ function DetalhesProduto() {
   }
 
   return (
-    <section className="grid gap-6 rounded-lg border border-gray-200 bg-white p-4 shadow-sm md:grid-cols-2 md:p-6">
+    <section className="grid gap-6 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4 shadow-sm md:grid-cols-2 md:p-6">
       <img
         src={produto.imagem}
         alt={produto.nome}
@@ -100,25 +100,25 @@ function DetalhesProduto() {
           </h1>
           <BotaoFavorito produtoId={produto.id} />
         </div>
-        <p className="break-words text-gray-700">{produto.descricao}</p>
-        <p className="text-2xl font-bold text-blue-700">
+        <p className="break-words text-gray-700 dark:text-gray-300">{produto.descricao}</p>
+        <p className="text-2xl font-bold text-blue-700 dark:text-blue-400">
           {formatarPreco(produto.preco)}
         </p>
-        <p className="text-sm text-gray-700">
+        <p className="text-sm text-gray-700 dark:text-gray-300">
           Estoque disponível: {produto.estoque}
         </p>
         {produto.categoria && (
-          <p className="text-sm text-gray-700">
+          <p className="text-sm text-gray-700 dark:text-gray-300">
             Categoria: {produto.categoria}
           </p>
         )}
 
         {esgotado && (
-          <p className="font-semibold text-red-700">Produto esgotado</p>
+          <p className="font-semibold text-red-700 dark:text-red-400">Produto esgotado</p>
         )}
 
         {estoqueMaximo && (
-          <p role="alert" className="font-semibold text-red-700">
+          <p role="alert" className="font-semibold text-red-700 dark:text-red-400">
             Estoque máximo atingido
           </p>
         )}
@@ -128,14 +128,14 @@ function DetalhesProduto() {
             type="button"
             onClick={adicionar}
             disabled={esgotado || estoqueMaximo}
-            className="rounded bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-gray-400"
+            className="rounded bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-800 disabled:cursor-not-allowed disabled:bg-gray-400"
           >
             Adicionar ao carrinho
           </button>
         </div>
 
         {adicionado && (
-          <p role="status" className="rounded bg-green-50 p-3 text-green-800">
+          <p role="status" className="rounded bg-green-50 dark:bg-green-900/30 p-3 text-green-800 dark:text-green-300">
             Produto adicionado ao carrinho.{' '}
             <Link
               to="/carrinho"

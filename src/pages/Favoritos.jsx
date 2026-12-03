@@ -61,10 +61,10 @@ function Favoritos() {
   if (produtosFavoritos.length === 0) {
     return (
       <section className="py-10 text-center">
-        <p className="text-gray-700">Você ainda não tem favoritos.</p>
+        <p className="text-gray-700 dark:text-gray-300">Você ainda não tem favoritos.</p>
         <Link
           to="/"
-          className="mt-3 inline-block rounded text-blue-700 underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+          className="mt-3 inline-block rounded text-blue-700 dark:text-blue-400 underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
         >
           Voltar para a Home
         </Link>
