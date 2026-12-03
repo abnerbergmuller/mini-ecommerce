@@ -6,6 +6,7 @@ import { trocarImagem } from '../utils/trocarImagem'
 import { useCarrinho } from '../hooks/useCarrinho'
 import Carregando from '../components/Carregando'
 import MensagemErro from '../components/MensagemErro'
+import BotaoFavorito from '../components/BotaoFavorito'
 
 function DetalhesProduto() {
   const { id } = useParams()
@@ -93,7 +94,12 @@ function DetalhesProduto() {
       />
 
       <div className="flex min-w-0 flex-col gap-3">
-        <h1 className="break-words text-2xl font-bold">{produto.nome}</h1>
+        <div className="flex items-start justify-between gap-2">
+          <h1 className="min-w-0 break-words text-2xl font-bold">
+            {produto.nome}
+          </h1>
+          <BotaoFavorito produtoId={produto.id} />
+        </div>
         <p className="break-words text-gray-700">{produto.descricao}</p>
         <p className="text-2xl font-bold text-blue-700">
           {formatarPreco(produto.preco)}

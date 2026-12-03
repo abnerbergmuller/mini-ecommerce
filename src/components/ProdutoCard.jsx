@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { formatarPreco } from '../utils/formatarPreco'
 import { trocarImagem } from '../utils/trocarImagem'
+import BotaoFavorito from './BotaoFavorito'
 
 // o botão Excluir só aparece quando o componente pai passa onExcluir
 function ProdutoCard({ produto, onExcluir }) {
@@ -23,7 +24,12 @@ function ProdutoCard({ produto, onExcluir }) {
       </div>
 
       <div className="flex flex-1 flex-col gap-2 p-4">
-        <h2 className="break-words text-lg font-semibold">{produto.nome}</h2>
+        <div className="flex items-start justify-between gap-2">
+          <h2 className="min-w-0 break-words text-lg font-semibold">
+            {produto.nome}
+          </h2>
+          <BotaoFavorito produtoId={produto.id} />
+        </div>
         <p className="text-xl font-bold text-blue-700">
           {formatarPreco(produto.preco)}
         </p>

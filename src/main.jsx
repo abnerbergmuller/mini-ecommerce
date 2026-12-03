@@ -4,12 +4,15 @@ import { BrowserRouter } from 'react-router-dom'
 import './index.css'
 import App from './App.jsx'
 import { CarrinhoProvider } from './context/CarrinhoContext'
+import { FavoritosProvider } from './context/FavoritosContext'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
       <CarrinhoProvider>
-        <App />
+        <FavoritosProvider>
+          <App />
+        </FavoritosProvider>
       </CarrinhoProvider>
     </BrowserRouter>
   </StrictMode>,
