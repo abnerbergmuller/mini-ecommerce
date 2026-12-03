@@ -1,7 +1,11 @@
-import { Link } from 'react-router-dom'
+import { useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 import { useCarrinho } from '../hooks/useCarrinho'
+import { buscarProdutoPorId, atualizarEstoque } from '../services/produtosService'
+import { criarPedido } from '../services/pedidosService'
 import { formatarPreco } from '../utils/formatarPreco'
 import { trocarImagem } from '../utils/trocarImagem'
+import MensagemErro from '../components/MensagemErro'
 
 const classesBotaoQuantidade =
   'h-9 w-9 rounded border border-gray-300 text-lg font-bold hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 disabled:cursor-not-allowed disabled:opacity-40'
@@ -15,6 +19,59 @@ function Carrinho() {
     removerDoCarrinho,
     limparCarrinho,
   } = useCarrinho()
+  const navigate = useNavigate()
+  const [finalizando, setFinalizando] = useState(false)
+  const [erroCompra, setErroCompra] = useState(null)
+
+  async function finalizarCompra() {
+    setFinalizando(true)
+    setErroCompra(null)
+    try {
+      // 1. confere na API se o estoque atual ainda é suficiente
+      const produtosAtuais = []
+      for (const item of itens) {
+        const produto = await buscarProdutoPorId(item.id)
+        if (!produto) {
+          setErroCompra(`O produto "${item.nome}" não está mais disponível.`)
+          return
+        }
+        if (produto.estoque < item.quantidade) {
+          setErroCompra(
+            `Estoque insuficiente para o produto "${item.nome}". Disponível: ${produto.estoque}.`
+          )
+          return
+        }
+        produtosAtuais.push(produto)
+      }
+
+      // 2. cria o pedido
+      const pedido = await criarPedido({
+        itens: itens.map((item) => ({
+          produtoId: item.id,
+          nome: item.nome,
+          preco: item.preco,
+          quantidade: item.quantidade,
+        })),
+        total: valorTotal,
+        data: new Date().toISOString(),
+      })
+
+      // 3. baixa o estoque de cada produto
+      for (let i = 0; i < itens.length; i++) {
+        const novoEstoque = produtosAtuais[i].estoque - itens[i].quantidade
+        await atualizarEstoque(itens[i].id, novoEstoque)
+      }
+
+      // 4 e 5. limpa o carrinho e mostra o pedido criado
+      limparCarrinho()
+      navigate(`/pedido/${pedido.id}`)
+    } catch (e) {
+      // em caso de falha o carrinho não é limpo
+      setErroCompra(e.message)
+    } finally {
+      setFinalizando(false)
+    }
+  }
 
   if (itens.length === 0) {
     return (
@@ -105,15 +162,27 @@ function Carrinho() {
         })}
       </ul>
 
+      {erroCompra && <MensagemErro mensagem={erroCompra} />}
+
       <div className="mt-6 flex flex-col gap-4 rounded-lg border border-gray-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
         <p className="text-xl font-bold">Total: {formatarPreco(valorTotal)}</p>
-        <button
-          type="button"
-          onClick={limparCarrinho}
-          className="rounded border border-gray-400 px-4 py-2 font-medium hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
-        >
-          Limpar carrinho
-        </button>
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={limparCarrinho}
+            className="rounded border border-gray-400 px-4 py-2 font-medium hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+          >
+            Limpar carrinho
+          </button>
+          <button
+            type="button"
+            onClick={finalizarCompra}
+            disabled={finalizando}
+            className="rounded bg-green-600 px-4 py-2 font-medium text-white hover:bg-green-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-gray-400"
+          >
+            {finalizando ? 'Finalizando...' : 'Finalizar compra'}
+          </button>
+        </div>
       </div>
     </section>
   )
