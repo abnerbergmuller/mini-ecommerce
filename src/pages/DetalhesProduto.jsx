@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom'
 import { buscarProdutoPorId } from '../services/produtosService'
 import { formatarPreco } from '../utils/formatarPreco'
 import { trocarImagem } from '../utils/trocarImagem'
+import { useCarrinho } from '../hooks/useCarrinho'
 import Carregando from '../components/Carregando'
 import MensagemErro from '../components/MensagemErro'
 
@@ -12,6 +13,8 @@ function DetalhesProduto() {
   const [carregando, setCarregando] = useState(true)
   const [erro, setErro] = useState(null)
   const [tentativa, setTentativa] = useState(0)
+  const [adicionado, setAdicionado] = useState(false)
+  const { adicionarAoCarrinho, obterQuantidade } = useCarrinho()
 
   useEffect(() => {
     let ativo = true
@@ -19,6 +22,7 @@ function DetalhesProduto() {
     async function carregarProduto() {
       setCarregando(true)
       setErro(null)
+      setAdicionado(false)
       try {
         // retorna null quando o produto não existe
         const dados = await buscarProdutoPorId(id)
@@ -71,6 +75,13 @@ function DetalhesProduto() {
   }
 
   const esgotado = produto.estoque === 0
+  // regra de estoque: não deixa adicionar mais do que o estoque disponível
+  const estoqueMaximo = !esgotado && obterQuantidade(produto.id) >= produto.estoque
+
+  function adicionar() {
+    adicionarAoCarrinho(produto)
+    setAdicionado(true)
+  }
 
   return (
     <section className="grid gap-6 rounded-lg border border-gray-200 bg-white p-4 shadow-sm md:grid-cols-2 md:p-6">
@@ -100,15 +111,34 @@ function DetalhesProduto() {
           <p className="font-semibold text-red-700">Produto esgotado</p>
         )}
 
+        {estoqueMaximo && (
+          <p role="alert" className="font-semibold text-red-700">
+            Estoque máximo atingido
+          </p>
+        )}
+
         <div>
           <button
             type="button"
-            disabled={esgotado}
+            onClick={adicionar}
+            disabled={esgotado || estoqueMaximo}
             className="rounded bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-gray-400"
           >
             Adicionar ao carrinho
           </button>
         </div>
+
+        {adicionado && (
+          <p role="status" className="rounded bg-green-50 p-3 text-green-800">
+            Produto adicionado ao carrinho.{' '}
+            <Link
+              to="/carrinho"
+              className="rounded font-medium underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-600"
+            >
+              Ver carrinho
+            </Link>
+          </p>
+        )}
       </div>
     </section>
   )
